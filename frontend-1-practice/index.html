@@ -4,23 +4,216 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Выбор даты и времени</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&display=swap"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!--
-      ЗАДАНИЕ
-      ========
-      Сверстать страницу выбора даты и времени по своему макету.
-
-      Пока это только вёрстка. Никакого JavaScript — ни кликов,
-      ни переходов, ни выбора дня. Всё статично.
-
-      Стили пишите в styles.css. Разметку — здесь.
-    -->
-
     <div class="page">
-      <!-- Начните отсюда. Разметьте шапку, основную область
-           с календарём и слотами, подвал. -->
+      <!-- Шапка -->
+      <header class="header">
+        <a class="header__logo" href="#">Острые бритвы</a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a class="nav__link" href="#">Услуги</a>
+          <a class="nav__link" href="#">мастера</a>
+          <a class="nav__link" href="#">Отзывы</a>
+          <a class="nav__link" href="#">контакты</a>
+          <a class="nav__link" href="#">Записаться</a>
+        </nav>
+      </header>
+
+      <!-- Индикатор шагов -->
+      <section class="steps-section" aria-label="Шаги записи">
+        <ol class="steps">
+          <li class="step step--done">
+            <span class="step__num">1</span>
+            <span class="step__bar"></span>
+            <span class="step__line"></span>
+          </li>
+          <li class="step step--done">
+            <span class="step__num">2</span>
+            <span class="step__bar"></span>
+            <span class="step__line"></span>
+          </li>
+          <li class="step step--current" aria-current="step">
+            <span class="step__num">3</span>
+            <span class="step__bar"></span>
+            <span class="step__line"></span>
+          </li>
+          <li class="step">
+            <span class="step__num">4</span>
+            <span class="step__bar"></span>
+            <span class="step__line"></span>
+          </li>
+          <li class="step step--last">
+            <span class="step__num">5</span>
+            <span class="step__bar"></span>
+          </li>
+        </ol>
+      </section>
+
+      <main class="main">
+        <div class="title-row">
+          <span class="title-row__bar" aria-hidden="true"></span>
+          <h1 class="title-row__title">выбор даты и времени</h1>
+        </div>
+        <p class="subtitle">
+          Выберите удобную дату и время для посещения барбершопа
+        </p>
+
+        <div class="booking">
+          <!-- Календарь -->
+          <section class="calendar" aria-labelledby="calendar-title">
+            <div class="calendar__head">
+              <h2 class="calendar__title" id="calendar-title">Июнь 2025</h2>
+              <div class="calendar__arrows">
+                <button class="arrow" type="button" aria-label="Предыдущий месяц">
+                  <svg class="arrow__icon" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+                    <path class="arrow__path" d="M9 3.5 5 7l4 3.5" />
+                  </svg>
+                </button>
+                <button class="arrow" type="button" aria-label="Следующий месяц">
+                  <svg class="arrow__icon" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
+                    <path class="arrow__path" d="M5 3.5 9 7l-4 3.5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <ul class="weekdays">
+              <li class="weekdays__item">Пн</li>
+              <li class="weekdays__item">Вт</li>
+              <li class="weekdays__item">Ср</li>
+              <li class="weekdays__item">Чт</li>
+              <li class="weekdays__item">Пт</li>
+              <li class="weekdays__item">Сб</li>
+              <li class="weekdays__item">Вс</li>
+            </ul>
+
+            <div class="days">
+              <button class="day" type="button" disabled>26</button>
+              <button class="day" type="button" disabled>27</button>
+              <button class="day" type="button" disabled>28</button>
+              <button class="day" type="button" disabled>29</button>
+              <button class="day" type="button" disabled>30</button>
+              <button class="day" type="button" disabled>31</button>
+              <button class="day" type="button" disabled>1</button>
+
+              <button class="day day--available" type="button">2</button>
+              <button class="day day--available" type="button">3</button>
+              <button class="day day--available" type="button">4</button>
+              <button class="day day--available" type="button">5</button>
+              <button class="day day--available" type="button">6</button>
+              <button class="day" type="button" disabled>7</button>
+              <button class="day" type="button" disabled>8</button>
+
+              <button class="day day--available" type="button">9</button>
+              <button class="day day--available" type="button">10</button>
+              <button class="day day--available" type="button">11</button>
+              <button class="day day--available day--selected" type="button" aria-pressed="true">12</button>
+              <button class="day day--available" type="button">13</button>
+              <button class="day day--available" type="button">14</button>
+              <button class="day day--available" type="button">15</button>
+
+              <button class="day day--available" type="button">16</button>
+              <button class="day day--available" type="button">17</button>
+              <button class="day day--available" type="button">18</button>
+              <button class="day day--available" type="button">19</button>
+              <button class="day day--available" type="button">20</button>
+              <button class="day day--available" type="button">21</button>
+              <button class="day day--available" type="button">22</button>
+            </div>
+          </section>
+
+          <!-- Слоты времени -->
+          <section class="slots" aria-labelledby="slots-title">
+            <h2 class="slots__title" id="slots-title">Доступное время</h2>
+            <div class="slots__grid">
+              <button class="slot" type="button">
+                <span class="slot__time">10:00</span>
+              </button>
+              <button class="slot slot--busy" type="button" disabled>
+                <span class="slot__time">11:00</span>
+                <span class="slot__note">Занято</span>
+              </button>
+              <button class="slot" type="button">
+                <span class="slot__time">12:00</span>
+              </button>
+              <button class="slot slot--busy" type="button" disabled>
+                <span class="slot__time">13:00</span>
+                <span class="slot__note">Занято</span>
+              </button>
+              <button class="slot slot--selected" type="button" aria-pressed="true">
+                <span class="slot__time">14:00</span>
+              </button>
+              <button class="slot" type="button">
+                <span class="slot__time">15:00</span>
+              </button>
+              <button class="slot" type="button">
+                <span class="slot__time">16:00</span>
+              </button>
+              <button class="slot" type="button">
+                <span class="slot__time">17:00</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Нижняя панель -->
+        <section class="summary" aria-label="Выбранные дата и время">
+          <p class="summary__text">
+            <span class="summary__label">Выбранное время</span>
+            <span class="summary__value">12 июня · 14:00</span>
+          </p>
+          <button class="next-button" type="button">Продолжить</button>
+        </section>
+      </main>
+
+      <!-- Подвал -->
+      <footer class="footer">
+        <div class="footer__cols">
+          <section class="footer__col">
+            <p class="footer__logo">Острые бритвы</p>
+            <p class="footer__desc">Дружелюбное описание услуг</p>
+          </section>
+
+          <section class="footer__col">
+            <h2 class="footer__heading">КОНТАКТЫ</h2>
+            <address class="contacts">
+              <p class="contacts__item">
+                <svg class="contacts__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path class="contacts__path" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                  <circle class="contacts__path" cx="12" cy="10" r="3" />
+                </svg>
+                <span class="contacts__text">ул. Садовая, 15, Москва</span>
+              </p>
+              <p class="contacts__item">
+                <svg class="contacts__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path class="contacts__path" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <a class="contacts__phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+              </p>
+            </address>
+          </section>
+
+          <section class="footer__col">
+            <h2 class="footer__heading">РЕЖИМ РАБОТЫ</h2>
+            <div class="hours">
+              <p class="hours__line">Пн–Пт: 9:00 – 21:00</p>
+              <p class="hours__line">Сб–Вс: 10:00 – 19:00</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copy">© 2026. Все права защищены.</p>
+          <a class="footer__policy" href="#">Политика конфиденциальности</a>
+        </div>
+      </footer>
     </div>
   </body>
 </html>
